@@ -13,6 +13,15 @@ const sockHost = process.env.WDS_SOCKET_HOST;
 const sockPath = process.env.WDS_SOCKET_PATH; // default: '/ws'
 const sockPort = process.env.WDS_SOCKET_PORT;
 
+// webpack-dev-server 5 replaced the `https` option with `server`.
+// getHttpsConfig() returns false, true, or { cert, key } (from SSL_CRT_FILE / SSL_KEY_FILE).
+function getServerConfig() {
+  const httpsConfig = getHttpsConfig();
+  if (!httpsConfig) return 'http';
+  if (httpsConfig === true) return 'https';
+  return { type: 'https', options: httpsConfig };
+}
+
 module.exports = function (proxy, allowedHost) {
   const disableFirewall =
     !proxy || process.env.DANGEROUSLY_DISABLE_HOST_CHECK === 'true';
@@ -91,7 +100,7 @@ module.exports = function (proxy, allowedHost) {
       publicPath: paths.publicUrlOrPath.slice(0, -1),
     },
 
-    https: getHttpsConfig(),
+    server: getServerConfig(),
     host,
     historyApiFallback: {
       // Paths with dots should still use the history fallback.
