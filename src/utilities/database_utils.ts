@@ -447,13 +447,20 @@ export async function getProjects(
  */
 import { type ProjectDocument } from '../providers/projects_provider'
 
+/**
+ * Sets the project's `last_modified_at` to that of its most recently modified
+ * installation, if that is newer.
+ *
+ * @returns `true` if the project document was updated, `false` otherwise.
+ * Callers use this to avoid reloading when nothing changed.
+ */
 export async function updateProjectLastModified(
     db: PouchDB.Database<Base>,
     project: ProjectDocument,
-) {
+): Promise<boolean> {
     const installations = await getInstallations(db, project._id)
     if (installations.length === 0) {
-        return
+        return false
     }
     const mostRecentInstallation = installations.reduce(
         (mostRecent, installation) => {
@@ -490,8 +497,10 @@ export async function updateProjectLastModified(
                 return null as PouchDB.CancelUpsert
             }
         }
-        await db.upsert<Project>(project._id, diffFun)
+        const response = await db.upsert<Project>(project._id, diffFun)
+        return response.updated
     }
+    return false
 }
 
 export async function putProject(

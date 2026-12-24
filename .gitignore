@@ -8,3 +8,17 @@ yarn-error.log
 /public/print.css
 /quality-install-tool
 /quality-install-tool-migrations
+
+# Template Studio proxy key file (never commit)
+.studio-key
+*.studio-key
+/src/studio/.studio-key
+.env.local
+.env.*.local
+docs/Code improvements.md
+docs/CODEBASE_REVIEW.md
+docs/PROPOSED_CHANGES_OVERVIEW.md
+docs/REUSABLE_TEMPLATE_FRAMEWORK_PLAN.md
+docs/TEMPLATE_STUDIO_POC.md
+docs/WORKFLOW_ENABLE_DISABLE_BY_STATE.md
+test-results/.last-run.json

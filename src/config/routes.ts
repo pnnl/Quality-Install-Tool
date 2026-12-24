@@ -9,6 +9,7 @@ const routes = {
     DOWNLOAD_REMINDER: '/app/:projectId/download-reminder/:fromHome?',
     FAQS: '/app/faqs',
     PRINT: '/app/print',
+    STUDIO: '/studio',
 }
 
 export default routes

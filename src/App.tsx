@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { Suspense } from 'react'
 import { RouterProvider, createBrowserRouter } from 'react-router-dom'
 
 import 'bootstrap/dist/css/bootstrap.css'
@@ -15,6 +15,7 @@ import ProjectsShowView from './components/views/projects/show'
 import DownloadReminderPage from './components/views/shared/download_reminder_page'
 import FaqsPage from './components/views/faqs'
 import PrintView from './components/views/print'
+const StudioView = React.lazy(() => import('./studio/studio_view'))
 
 import DatabaseProvider from './providers/database_provider'
 import StorageErrorProvider from './providers/storage_error_provider'
@@ -58,6 +59,15 @@ const router = createBrowserRouter(
             path: PATHS.FAQS,
             element: <FaqsPage />,
             handle: { pageTitle: 'FAQs' },
+        },
+        {
+            path: PATHS.STUDIO,
+            element: (
+                <Suspense fallback={<div>Loading…</div>}>
+                    <StudioView />
+                </Suspense>
+            ),
+            handle: { pageTitle: 'Template Studio' },
         },
         {
             path: PATHS.PRINT,
