@@ -4,6 +4,7 @@
     "license": "BSD-2-Clause",
     "private": true,
     "dependencies": {
+        "@mdx-js/mdx": "^2.3.0",
         "@mdx-js/react": "^2.3.0",
         "@popperjs/core": "^2.11.8",
         "bootstrap": "^5.3.8",
@@ -32,6 +33,7 @@
     },
     "scripts": {
         "start": "node scripts/start.js",
+        "studio:proxy": "node scripts/studio_proxy.js",
         "build": "node scripts/build.js",
         "test": "node scripts/test.js",
         "lint": "NODE_ENV=development BABEL_ENV=development eslint 'src/**/*.{js,jsx,mdx,ts,tsx}'",
